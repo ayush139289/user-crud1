@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>User CRUD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="container mt-5">
+<!--    <h2>Add User</h2>-->
+    <h2 th:text="${user.id} != null ? 'Add User' : 'Add User'"></h2>
+    <form th:action="${user.id} != null ? @{/users/update/{id}(id=${user.id})} : @{/users}" th:object="${user}" method="post">
+        <div class="mb-2">
+            <label>Name:</label>
+            <input type="text" th:field="*{name}" class="form-control"  pattern="[A-Za-z]+( [A-Za-z]+)*"  title="only letters and spaces allowed" required>
+        </div>
+        <div class="mb-2">
+            <label>Age:</label>
+            <input type="number" th:field="*{age}" class="form-control" min="1" title="Age must be at least 18" required>
+        </div>
+        <div class="mb-2">
+            <label>Gender:</label>
+            <select th:field="*{gender}" class="form-control">
+                <option value="" >Select Gender</option>
+                <option value="Male" th:selected="${user.gender == 'Male'}">Male</option>
+                <option value="Female" th:selected="${user.gender == 'Female'}">Female</option>
+                <option value="Other" th:selected="${user.gender == 'Other'}">Other</option>
+            </select>
+        </div>
+
+        <div class="mb-2">
+            <label>Mobile:</label>
+            <input type="text" th:field="*{mobileNumber}" class="form-control"
+                   pattern="\d{10}" title="Please enter a valid 10-digit number" required>
+        </div>
+        <button type="submit" class="btn btn-success" th:text="${user.id} != null ? 'Submit' : 'Add User'"></button>
+    </form>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>All Users</h2>
+<!--        <a th:href="@{/users/new}" class="btn btn-success">Add New User</a>-->
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Mobile Number</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Loop through all users -->
+            <tr th:each="user : ${users}">
+                <td th:text="${user.id}">1</td>
+                <td th:text="${user.name}">Name</td>
+                <td th:text="${user.age}">Age</td>
+                <td th:text="${user.gender}">Gender</td>
+                <td th:text="${user.mobileNumber}">Mobile</td>
+                <td>
+                    <a th:href="@{/users/edit/{id}(id=${user.id})}" class="btn btn-primary btn-sm">Update</a>
+                    <a th:href="@{/users/delete/{id}(id=${user.id})}" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
